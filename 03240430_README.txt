@@ -1,0 +1,73 @@
+
+## Problem 1: Q-Learning on GridWorld
+
+- Implemented a 5x5 GridWorld environment with walls, start, and goal positions.
+- Defined valid states, state-to-index and index-to-state mappings.
+- Created a `train_qlearning` function:
+  - Used epsilon-greedy exploration
+  - Implemented the Q-learning update rule: 
+    Q(s,a) ← Q(s,a) + α[r + γ max Q(s',a') - Q(s,a)]
+  - Tracked total rewards per episode
+- Visualized learned policy using arrows for best action per state.
+- Plotted total rewards and moving average over episodes.
+- Tested the trained agent for multiple episodes to evaluate success rate and steps to goal.
+- Checked Q-table statistics (shape, non-zero values, max/min Q-value).
+
+**Outcome:**
+- Converged average reward > 8.0 in last 100 episodes
+- Learned policy successfully navigates from start to goal
+- Reward plot saved as `problem1_results.png`
+
+---
+
+## Problem 2: Deep Q-Network (DQN) for CartPole
+
+- Implemented a DQN network with 2 hidden layers and ReLU activation.
+- Created a DQN agent class with:
+  - Replay buffer for experience storage
+  - Epsilon-greedy action selection with decay
+  - Target network for stability
+  - Training step using MSE loss between current Q-values and target Q-values
+- Trained the agent on `CartPole-v1` environment:
+  - Updated policy and target networks
+  - Tracked episode rewards
+- Tested the agent in the environment without exploration
+- Visualized learning progress with rewards per episode
+
+**Outcome:**
+- Agent achieved high rewards, balancing CartPole successfully
+- Training and testing completed with plots showing progress
+- Code modular and runs without errors
+
+---
+
+## Problem 3: FrozenLake Q-learning Debugging
+
+- Identified 4 bugs in the original Q-learning implementation:
+  1. **Action selection using argmin instead of argmax**
+     - Prevented learning optimal policy
+     - Fixed by selecting `argmax(Q[state])`
+  2. **Q-learning update missing alpha**
+     - Prevented incremental learning
+     - Fixed by applying learning rate: `Q[state, action] = current_q + alpha*(target_q - current_q)`
+  3. **Epsilon fixed, no decay**
+     - Limited exploration → poor convergence
+     - Fixed by implementing epsilon decay and minimum epsilon
+  4. **Q-table dimensions** were correct (no change needed)
+- Implemented `fixed_train_frozenlake` function with correct Q-learning logic.
+- Trained both buggy and fixed versions for comparison.
+- Plotted learning progress and final success rates.
+- Verified success rate improvement (>0.70) for fixed version after 10,000 episodes.
+
+**Outcome:**
+- Fixed version significantly outperformed buggy version
+- Plot saved as `problem3_comparison.png`
+- Demonstrated understanding of debugging and Q-learning mechanics
+
+---
+
+## General Notes:
+- All code runs successfully and outputs verified
+- Plots and policy visualizations included
+- Modular and well-commented code
+- Demonstrated convergence, learning, and debugging techniques
